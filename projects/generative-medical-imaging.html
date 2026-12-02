@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EIT Data Generation Using Conditional GANs | Muhammad Ahmad Ijaz</title>
+    <meta name="description"
+        content="A conditional GAN for generating EIT voltages based on aortic pressure.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body><a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="identity"><a class="site-name" href="../index.html">Your Name</a></div>
+        <nav aria-label="Main navigation"><a href="../index.html#research">Research interests</a><a
+                href="../index.html#projects">Projects</a><a
+                href="../index.html#background">Background</a><a
+                class="placeholder-profile" href="https://github.com/Ahmad-197" aria-label="GitHub profile">GitHub
+            </a><a href="../index.html#contact">Contact</a></nav>
+    </header>
+    <div class="page">
+        <main id="main" class="project-detail"><a class="back-link" href="../index.html#projects">Back to projects &amp;
+                work</a>
+            <header class="project-heading">
+                <p class="eyebrow">Master’s thesis</p>
+                <h1>EIT Data Generation Using Conditional GANs</h1>
+                <p class="lead">A conditional GAN for generating EIT voltages based on aortic pressure.</p>
+                <p class="tool-line">PyTorch · Conditional GANs · Electrical impedance tomography</p>
+                <!-- EDIT: Replace the example repository URL, or remove this block if no repository is public. -->
+                <div class="repository-links" data-placeholder-repository><a class="repository-link"
+                        href="https://github.com/YOUR-USERNAME/medical-imaging-gan" aria-label="Code">Code</a></div>
+            </header>
+            <section class="section">
+                <div class="section-label">
+                    <h2>Motivation</h2>
+                </div>
+                <div class="section-copy">
+                    <p>Electrical Impedance Tomography (EIT) is a non-invasive imaging method that helps to visualize the internal electrical conductivity 
+                        of a body, by applying small alternating electrical currents through it and recording the resulting voltages at the surface. 
+                        These voltages are then processed either by numerical or data-driven methods to estimate the internal conductivity
+                        distribution, a task known as EIT reconstruction.</p>
+
+                    
+                        <p>Traditional EIT reconstruction methods have well-known limitations, which has driven growing interest 
+                            in data-driven alternatives. However, these methods need large, representative datasets to perform well, 
+                            and real EIT data is rarely balanced. In our dataset, low blood pressure states were underrepresented. 
+                            This imbalance motivated us to develop a generative model that synthesizes EIT data to address this 
+                            scarcity and, in turn, improve the performance of EIT reconstruction.</p>
+
+                    <div class="question">
+                        <h3>The Question</h3>
+                        <p>Can a continuous conditional GAN synthesize realistic EIT data conditioned on aortic blood pressure?</p>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="section-label">
+                    <h2>Approach</h2>
+                </div>
+                <div class="section-copy">
+            
+                    <h3>Why a CcGAN?</h3>
+                    <p>A standard GAN offers no control over what it generates. Our conditioning variable, aortic pressure, 
+                        is continuous, so a CcGAN is a better fit than a model built for discrete classes. 
+                        The aim was to generate EIT voltages on demand at a chosen pressure, 
+                        particularly in the low-pressure range where our real data is sparse.</p>
+            
+                    <h3>Validation on simulated data</h3>
+                    <p>Before using real data, we trained the CcGAN on simulated EIT voltages conditioned on the angle of an anomaly, 
+                        tuning the model by varying datasets and hyperparameters. We first trained the CcGAN on simulated EIT voltages 
+                        conditioned on the angle of an anomaly. We then removed portions of the training data and asked the model to 
+                        regenerate them, testing both interpolation and extrapolation to conditions it has not seen.</p>
+            
+                    <h3>Training on real data</h3>
+                    <p>We then trained the CcGAN on our experimental EIT dataset, conditioned on aortic pressure. Because this dataset 
+                        contains considerably fewer samples at lower pressures, these are the voltages we most want the model to generate.</p>
+            
+                    <h3>Evaluation</h3>
+                    <p>We assessed whether the generated voltages follow the blood pressure conditioning and whether they reproduce the variability seen 
+                        in the real measurements.</p>
+                </div>
+            </section>
+            <section class="section">
+                <div class="section-label">
+                    <h2>Outcomes</h2>
+                </div>
+                <div class="section-copy">
+                    <p>The CcGAN learned the overall relationship between aortic pressure and EIT voltages, 
+                        but it does not yet reproduce the full variability of real measurements, so it cannot reliably generate 
+                        experimental EIT data in its current form.</p>
+            
+                    <h3>Simulated data: reliable, but limited for unseen conditions</h3>
+                    <p>On simulated data conditioned on the angle of the anomaly, the generator produced reliable results. 
+                        However, performance declined significantly when a substantial portion of the training data was removed and 
+                        the model was asked to generate it, showing that filling in conditions it has not seen is still a weakness.</p>
+            
+                    <h3>Real data: the trend is captured, the variability is not</h3>
+                    <p>Trained on the real dataset, the CcGAN learned a smooth, population-level mapping 
+                        from aortic pressure to EIT voltage patterns. The generated voltages followed the pressure conditioning 
+                        without mode collapse, and the model captured the main influence of pressure on the 
+                        voltage patterns. It did not, however, fully reproduce the range of variability seen in the real measurements.</p>
+            
+                    <h3>What this means</h3>
+                    <p>For now, the generated data cannot replace real measurements, including in the low-pressure range where it is 
+                        needed most. The results show that a CcGAN can capture the pressure-dependent trend in EIT data, 
+                        and they identify variability as the main gap to close.</p>
+                </div>
+            </section>
+            <nav class="project-navigation" aria-label="Project navigation"><a href="../index.html#projects">All
+                    projects</a><a href="./agentic-route-choices.html">Next: Road Tolls and Route Choices with Agentic
+                    LLMs</a></nav>
+        </main>
+    </div>
+</body>
+
+</html>
