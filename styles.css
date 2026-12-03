@@ -102,19 +102,19 @@ body { background:#f7f9fb; }
 
 /* Full-width alternating section bands, with centered readable content. */
 body { background:#fff; }
-.page main > section { position:relative; isolation:isolate; background:transparent; border:0; border-radius:0; padding:44px 0; margin:0; }
+.page main > section { position:relative; isolation:isolate; background:transparent; border:0; border-radius:0; padding:44px 0; margin:0; text-align:center; }
 .page main > section::before { content:""; position:absolute; z-index:-1; inset:0; background:#fff; box-shadow:0 0 0 100vmax #fff; clip-path:inset(0 -100vmax); }
 .page main > section:nth-of-type(odd)::before { background:#e5ecf3; box-shadow:0 0 0 100vmax #e5ecf3; }
-.project-summary { background:transparent; border:0; border-radius:0; padding:24px 0; margin:20px 0; }
+.project-summary { background:transparent; border:0; border-radius:0; padding:24px 0; margin:20px 0; text-align:center; }
 .project-summary:first-of-type { margin-top:0; }
 .project-summary:last-of-type { margin-bottom:0; }
-.project-detail > .project-heading { background:transparent; border:0; border-radius:0; padding:30px 0; margin:0; }
+.project-detail > .project-heading { background:transparent; border:0; border-radius:0; padding:30px 0; margin:0; text-align:center; }
 .project-navigation { border:0; }
 @media(max-width:600px) { .page main > section { padding:32px 0; } .project-summary { padding:20px 0; } }
 @media print { .page main > section { padding:20px 0; } .page main > section::before { display:none; } }
 
 /* Individual project cards on the pale full-width projects band. */
-#projects .project-summary { background:#fff; border:1px solid #dce4eb; border-radius:6px; padding:26px; margin:20px 0; box-shadow:0 2px 7px rgb(17 38 56 / 4%); }
+#projects .project-summary { background:#fff; border:1px solid #dce4eb; border-radius:6px; padding:26px; margin:20px 0; box-shadow:0 2px 7px rgb(17 38 56 / 4%); text-align:center; }
 #projects .project-summary:last-of-type { margin-bottom:0; }
 .site-header { margin-bottom:0; }
 .page main:not(.project-detail) { padding-top:0; }
